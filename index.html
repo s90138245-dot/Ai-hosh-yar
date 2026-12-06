@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>هوش‌یار | نسخه باحال ۲۰ فایله</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="vibe.css">
+</head>
+<body>
+<canvas id="stars"></canvas>
+<div class="blob b1"></div><div class="blob b2"></div>
+<div class="wrap">
+<header class="hero">
+<div class="logo">🧠 هوش‌یار <span>باحال!</span></div>
+<p class="tagline" id="typing">پلتفرم فارسی آفلاین؛ بدون سرور، با حال کهکشونی 🚀</p>
+<div class="badges"><span>⚡ ۱۰۰٪ آفلاین</span><span>🧠 یادگیری آسون</span><span>❌⭕ نباز با Minimax</span><span>🎵🎨🎤 همه‌کاره</span></div>
+<div class="themes"><button onclick="setTheme('')">شب</button><button onclick="setTheme('light')">روشن</button><button onclick="setTheme('neon')">نئون</button></div>
+</header>
+<div class="glass learn-box">
+<h3>✨ یاد دادن آسون — بدون فرمول سخت</h3>
+<p>فقط بنویس «تهران یعنی پایتخت» همین! یا این‌جا پر کن:</p>
+<div class="row"><input id="learnKey" placeholder="کلمه: مثلا تهران"><input id="learnVal" placeholder="معنی: مثلا پایتخت ایران"><button onclick="easyLearn()">یاد بگیر 🧠</button></div>
+<p id="learnMsg" class="hint"></p>
+<div class="row"><button class="ghost" onclick="showMemory()">چی یاد گرفتی؟</button><button class="ghost" onclick="clearMemoryUI()">پاک کردن حافظه</button></div>
+</div>
+<nav class="tabs">
+<button data-tab="chat" class="active">💬 گفت‌وگو</button>
+<button data-tab="fun" >😂 سرگرمی</button>
+<button data-tab="music">🎵 موسیقی</button>
+<button data-tab="art">🎨 هنر</button>
+<button data-tab="game">🎮 بازی</button>
+<button data-tab="code">💻 کد</button>
+<button data-tab="tools">🧰 ابزار</button>
+</nav>
+<main>
+<section id="tab-chat" class="panel active"><div id="chatBox" class="chatbox"></div>
+<div class="chips"><button onclick="quickAsk('جوک بگو')">😂 جوک</button><button onclick="quickAsk('فالم بگیر')">🔮 فال</button><button onclick="quickAsk('سلام هوش‌یار')">👋 سلام</button><button onclick="quickAsk('تهران یعنی پایتخت')">🧠 یاد بده</button></div>
+<div class="row"><input id="chatInput" placeholder="بگو: تهران یعنی پایتخت..."><button onclick="sendChat()">ارسال 🚀</button><button onclick="speakLast()">🔊</button><button onclick="listenFa()">🎤</button></div></section>
+<section id="tab-fun" class="panel"><div class="grid">
+<div class="card"><h4>😂 جوک</h4><p id="jokeOut">بزن بگو!</p><button onclick="tellJoke()">بگو!</button></div>
+<div class="card"><h4>🔮 فال</h4><p id="falOut">نیت کن!</p><button onclick="takeFal()">بگیر!</button></div>
+<div class="card"><h4>🧠 کوییز</h4><p id="quizQ"></p><div id="quizBtns" class="row"></div><p id="quizScore"></p><button onclick="nextQuiz()">بعدی</button></div>
+</div></section>
+<section id="tab-music" class="panel"><h2>🎵 موسیقی‌ساز آفلاین</h2><div class="row"><input id="musicText" value="هوش یار"><button onclick="musicFromText()">ملودی</button><button onclick="playShour()">شور ایرانی</button><button onclick="playRhythm()">ریتم شاد</button><button onclick="stopMusic()">توقف</button></div></section>
+<section id="tab-art" class="panel"><h2>🎨 هنر کهکشونی</h2><div class="row"><input id="artText" value="هوش‌یار"><button onclick="drawArt('mandala')">مندالا</button><button onclick="drawArt('farsh')">فرش</button><button onclick="drawArt('galaxy')">کهکشان</button></div><canvas id="artCanvas" width="420" height="300"></canvas></section>
+<section id="tab-game" class="panel"><h2>❌⭕ دوز — من نمی‌بازم!</h2><div id="board" class="board"></div><p id="gameMsg"></p><button onclick="resetGame()">دوباره</button></section>
+<section id="tab-code" class="panel"><h2>💻 کد زنده</h2><textarea id="codeInput" rows="5">print("سلام هوش‌یار")
+for(let i=1;i<=3;i++){ print("عدد "+i) }</textarea><div class="row"><button onclick="runCode()">اجرا ▶</button><button onclick="sampleCode()">نمونه</button></div><pre id="codeOut"></pre></section>
+<section id="tab-tools" class="panel"><div class="grid">
+<div class="card"><h4>📅 تاریخ شمسی</h4><p id="jalaliNow"></p><button onclick="showJalali()">امروز</button></div>
+<div class="card"><h4>➗ ریاضی فارسی</h4><input id="mathInput" value="۱۲ + ۴ * ۳"><button onclick="solveMath()">حل کن</button><p id="mathOut"></p></div>
+<div class="card"><h4>🔍 جست‌وجوی آفلاین</h4><input id="searchInput" placeholder="مثلا: موسیقی"><button onclick="offlineSearch()">بگرد</button><p id="searchOut"></p></div>
+<div class="card"><h4>🌐 حالت آنلاین (اختیاری)</h4><input id="apiKeyInput" placeholder="کلید شخصی خودت"><button onclick="saveApiKey()">ذخیره</button><p id="apiStatus"></p></div>
+</div></section>
+</main>
+<footer>هوش‌یار • آفلاین • باحال • برای مسابقه 🏆</footer>
+</div>
+<script src="config.js"></script>
+<script src="utils.js"></script>
+<script src="memory.js"></script>
+<script src="jokes.js"></script>
+<script src="fals.js"></script>
+<script src="quiz.js"></script>
+<script src="jalali.js"></script>
+<script src="math.js"></script>
+<script src="search.js"></script>
+<script src="voice.js"></script>
+<script src="music.js"></script>
+<script src="art.js"></script>
+<script src="game.js"></script>
+<script src="code.js"></script>
+<script src="brain.js"></script>
+<script src="chat.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

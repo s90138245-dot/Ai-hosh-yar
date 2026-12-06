@@ -1,0 +1,2 @@
+function runCode(){var code=document.getElementById("codeInput").value;var out=[];function print(x){out.push(x);}try{var fn=new Function("print",code.replace(/چاپ/g,"print"));fn(print);document.getElementById("codeOut").textContent=out.join("\n")||"اجرا شد بدون خروجی ✅";}catch(e){document.getElementById("codeOut").textContent="خطا: "+e.message;}}
+function sampleCode(){document.getElementById("codeInput").value='print("سلام از هوش‌یار 😎")\nfor(let i=1;i<=3;i++){ print("عدد "+i) }';}

@@ -1,0 +1,38 @@
+*{box-sizing:border-box;font-family:Tahoma,Vazirmatn,sans-serif}
+body{margin:0;background:#070b1a;color:#fff;min-height:100vh}
+.wrap{max-width:920px;margin:auto;padding:16px;position:relative;z-index:2}
+.hero{text-align:center;padding:20px 14px}
+.logo{font-size:34px;font-weight:900}
+.logo span{font-size:16px;background:#22c55e;color:#06281a;padding:3px 10px;border-radius:99px}
+.tagline{opacity:.9;margin:8px 0}
+.badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.badges span{background:#ffffff1a;padding:6px 12px;border-radius:99px;font-size:12px;border:1px solid #ffffff2a}
+.themes button{margin:2px}
+.glass{background:#ffffff10;border:1px solid #ffffff22;border-radius:16px;padding:14px;backdrop-filter:blur(12px)}
+.learn-box{margin:12px 0}
+.tabs{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.tabs button{border:0;padding:9px 13px;border-radius:99px;background:#ffffff18;color:#fff;cursor:pointer;border:1px solid #ffffff22}
+.tabs button.active{background:#fff;color:#111;font-weight:800}
+.panel{display:none}
+.panel.active{display:block;animation:fadeUp .35s ease}
+.chatbox{background:#0b1330cc;border:1px solid #ffffff1e;border-radius:14px;min-height:280px;max-height:360px;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.msg{padding:9px 12px;border-radius:12px;max-width:85%;line-height:1.8}
+.me{background:linear-gradient(135deg,#2563eb,#7c3aed);align-self:flex-start}
+.bot{background:#1e293b;align-self:flex-end;border:1px solid #ffffff15}
+.row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+input,textarea{flex:1;padding:10px;border-radius:10px;border:1px solid #ffffff25;background:#020617;color:#fff;min-width:150px}
+button{padding:10px 15px;border-radius:10px;border:0;background:linear-gradient(135deg,#22c55e,#06b6d4);font-weight:800;cursor:pointer;color:#02120a}
+button.ghost{background:#ffffff15;color:#fff}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chips button{background:#ffffff14;color:#fff;border:1px solid #ffffff22}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.card{background:#ffffff0e;border:1px solid #ffffff1c;padding:12px;border-radius:14px}
+.board{display:grid;grid-template-columns:repeat(3,84px);gap:8px;justify-content:center;margin:12px}
+.board div{width:84px;height:84px;background:#ffffff12;border:1px solid #ffffff22;font-size:38px;display:flex;align-items:center;justify-content:center;border-radius:14px;cursor:pointer}
+canvas#artCanvas{width:100%;background:#020617;border-radius:14px;margin-top:10px;border:1px solid #ffffff1c}
+pre{background:#020617;padding:10px;border-radius:10px;white-space:pre-wrap;border:1px solid #ffffff1c}
+.hint{font-size:12px;opacity:.8}
+footer{text-align:center;opacity:.6;font-size:12px;padding:14px}
+body.light{background:#f1f5f9;color:#111}
+body.light .chatbox,body.light .card,body.light .glass{background:#fff;color:#111}
+body.light input,body.light textarea{background:#fff;color:#111;border-color:#cbd5e1}

@@ -1,0 +1,5 @@
+function addMsg(t,who){var box=document.getElementById("chatBox");if(!box)return;var d=document.createElement("div");d.className="msg "+(who||"bot");d.textContent=t;box.appendChild(d);box.scrollTop=box.scrollHeight;}
+function quickAsk(t){document.getElementById("chatInput").value=t;sendChat();}
+function easyLearn(){var k=(document.getElementById("learnKey").value||"").trim();var v=(document.getElementById("learnVal").value||"").trim();var msg=document.getElementById("learnMsg");if(!k||!v){msg.textContent="اول کلمه و معنیش رو بنویس! مثلا: تهران / پایتخت";return;}learnPair(k,v);msg.textContent="ایول! یاد گرفتم «"+k+"» یعنی «"+v+"» 🧠 حالا تو چت بپرسش!";document.getElementById("learnKey").value="";document.getElementById("learnVal").value="";}
+function showMemory(){var m=getMemory();var ks=Object.keys(m);document.getElementById("learnMsg").textContent=ks.length?("یادمه: "+ks.map(function(k){return k+"="+m[k];}).slice(0,15).join(" | ")):"هنوز چیزی یادم ندادی!";}
+function clearMemoryUI(){setMemory({});document.getElementById("learnMsg").textContent="حافظه پاک شد! 🗑️";}

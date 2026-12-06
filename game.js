@@ -1,0 +1,6 @@
+function winner(b){var L=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];for(var i=0;i<L.length;i++){var a=L[i];if(b[a[0]]&&b[a[0]]===b[a[1]]&&b[a[1]]===b[a[2]])return b[a[0]];}return b.indexOf("")==-1?"draw":null;}
+function minimax(nb,isMax){var w=winner(nb);if(w==="O")return 10;if(w==="X")return -10;if(w==="draw")return 0;var best=isMax?-100:100;for(var i=0;i<9;i++)if(!nb[i]){nb[i]=isMax?"O":"X";var s=minimax(nb,!isMax);nb[i]="";best=isMax?Math.max(best,s):Math.min(best,s);}return best;}
+var boardArr=["","","","","","","","",""];
+function renderBoard(){var b=document.getElementById("board");if(!b)return;b.innerHTML="";boardArr.forEach(function(v,i){var d=document.createElement("div");d.textContent=v;d.onclick=function(){if(!boardArr[i]&&!winner(boardArr)){boardArr[i]="X";if(!winner(boardArr)){var best=-100,mv=-1;for(var k=0;k<9;k++)if(!boardArr[k]){boardArr[k]="O";var s=minimax(boardArr,false);boardArr[k]="";if(s>best){best=s;mv=k;}}if(mv>=0)boardArr[mv]="O";}renderBoard();showGameMsg();}};b.appendChild(d);});}
+function showGameMsg(){var w=winner(boardArr);var el=document.getElementById("gameMsg");if(!el)return;el.textContent=w?(w==="draw"?"مساوی! ولی من نباختم 😎":w+" برد!"):"نوبت توئه، بزن ببینم! 😏";}
+function resetGame(){boardArr=["","","","","","","","",""];renderBoard();showGameMsg();}

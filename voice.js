@@ -1,0 +1,3 @@
+function speakText(t){try{var u=new SpeechSynthesisUtterance(t);u.lang="fa-IR";speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+function speakLast(){speakText(typeof lastBotReply!=="undefined"?lastBotReply:"سلام! من هوش‌یارم");}
+function listenFa(){var R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){alert("تشخیص صدا تو این مرورگر نیست 😅");return;}var r=new R();r.lang="fa-IR";r.onresult=function(e){document.getElementById("chatInput").value=e.results[0][0].transcript;sendChat();};r.start();}

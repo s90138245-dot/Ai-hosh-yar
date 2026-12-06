@@ -1,0 +1,13 @@
+#stars{position:fixed;inset:0;z-index:0}
+.blob{position:fixed;width:420px;height:420px;border-radius:50%;filter:blur(90px);opacity:.35;z-index:0;animation:float 8s ease-in-out infinite}
+.b1{background:#7c3aed;top:-100px;right:-100px}
+.b2{background:#06b6d4;bottom:-120px;left:-100px;animation-delay:2s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-30px)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.logo{background:linear-gradient(90deg,#facc15,#22c55e,#22d3ee,#e879f9);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 12px #7c3aed88)}
+.tabs button:hover,.chips button:hover{transform:translateY(-2px)}
+button:hover{filter:brightness(1.12)}
+.board div:hover{background:#7c3aed55;transform:scale(1.05)}
+.typing{opacity:.7;animation:fadeUp .3s infinite alternate}
+body.neon{background:#000;color:#0ff}
+body.neon .glass,body.neon .card,body.neon .chatbox{background:#001a1a;border-color:#0ff5}
